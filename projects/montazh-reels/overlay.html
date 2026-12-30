@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1072px;height:1920px;overflow:hidden;background:#000;font-family:"Inter",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0;width:1072px;height:1920px}
+.g{position:absolute;border-radius:40px;
+  background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08) 55%,rgba(255,255,255,.14));
+  backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);
+  border:1.5px solid rgba(255,255,255,.42);
+  box-shadow:0 24px 60px rgba(0,0,0,.28), inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.12);
+  opacity:0;will-change:transform,opacity}
+.pill{border-radius:999px}
+.row{display:flex;align-items:center}
+.lbl{font-size:24px;font-weight:600;color:rgba(255,255,255,.75);letter-spacing:.2px}
+.big{font-family:"Inter Display","Inter";font-weight:700}
+.ico{width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font-size:34px;flex:none}
+.track{position:relative;height:30px;border-radius:10px;background:rgba(255,255,255,.10);overflow:hidden;flex:1}
+.bar{position:absolute;top:0;bottom:0;left:0;border-radius:10px}
+.tname{width:150px;font-size:21px;font-weight:600;color:rgba(255,255,255,.8)}
+.dot{width:14px;height:14px;border-radius:50%;background:#ff4d4f;box-shadow:0 0 12px #ff4d4f}
+.badge{position:absolute;top:-16px;right:-12px;min-width:56px;height:44px;border-radius:22px;padding:0 12px;
+  background:#ff5a5f;font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.toggle{width:118px;height:64px;border-radius:32px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);position:relative;flex:none}
+.knob{position:absolute;top:5px;left:6px;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.check{width:60px;height:60px;border-radius:50%;border:2px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.15)}
+</style></head>
+<body>
+<img id="bg">
+<div id="stage" style="position:absolute;left:0;top:0;width:1072px;height:1920px;transform-origin:536px 64px;transform:translateY(156px) scale(0.8)">
+
+<!-- S1: editor -->
+<div id="editor" class="g" style="left:52px;top:64px;width:968px;height:338px;padding:28px 34px">
+  <div class="row" style="justify-content:space-between">
+    <div class="row" style="gap:14px"><div class="dot" id="rec"></div><div style="font-size:34px;font-weight:700">Монтаж</div>
+      <div class="lbl" style="margin-left:6px;font-size:21px">project_final_v7</div></div>
+    <div class="row" style="gap:10px"><div style="font-size:30px">⏱</div><div id="clock" class="big" style="font-size:44px;font-variant-numeric:tabular-nums">00:00:00</div></div>
+  </div>
+  <div style="position:relative;margin-top:22px;display:flex;flex-direction:column;gap:14px">
+    <div class="row"><div class="tname">Видео</div><div class="track"><div class="bar" id="b0" style="background:linear-gradient(90deg,#7aa7ff,#9b8cff)"></div></div></div>
+    <div class="row"><div class="tname">Анимация</div><div class="track"><div class="bar" id="b1" style="background:linear-gradient(90deg,#ff8fb1,#ffb27a)"></div></div></div>
+    <div class="row"><div class="tname">Фильтр</div><div class="track"><div class="bar" id="b2" style="background:linear-gradient(90deg,#6fe3c6,#5cc8ff)"></div></div></div>
+    <div class="row"><div class="tname">Стикер</div><div class="track"><div class="bar" id="b3" style="background:linear-gradient(90deg,#ffd66b,#ff9f5a)"></div></div></div>
+    <div id="playhead" style="position:absolute;top:-8px;bottom:-8px;width:3px;background:#fff;border-radius:2px;box-shadow:0 0 10px #fff;left:150px"></div>
+  </div>
+</div>
+<div id="n_anim" class="g pill row" style="left:52px;top:424px;height:76px;padding:0 28px;gap:12px;font-size:28px;font-weight:600">✨ Анимациялар</div>
+<div id="n_filt" class="g pill row" style="left:384px;top:424px;height:76px;padding:0 28px;gap:14px;font-size:28px;font-weight:600">🎚 Фильтр
+  <div style="width:110px;height:8px;border-radius:4px;background:rgba(255,255,255,.3);position:relative"><div id="fk" style="position:absolute;top:-8px;width:24px;height:24px;border-radius:50%;background:#fff;left:0"></div></div></div>
+<div id="n_stick" class="g pill row" style="left:722px;top:424px;height:76px;padding:0 28px;gap:10px;font-size:28px;font-weight:600">Стикер 😎🔥</div>
+<div id="n_hours" class="g row" style="left:150px;top:412px;width:772px;height:88px;padding:0 18px 0 16px;gap:18px;border-radius:30px">
+  <div class="ico" style="background:rgba(255,90,95,.35)">⏳</div>
+  <div style="flex:1"><div style="font-size:30px;font-weight:700">Сағаттап уақыт кетеді</div><div class="lbl" style="font-size:21px">Монтаж әлі аяқталған жоқ…</div></div>
+  <div id="hrs" class="big" style="font-size:38px;color:#ffb3b5">4 сағ</div>
+</div>
+
+<!-- S2 -->
+<div id="vids" class="g row" style="left:52px;top:96px;width:560px;height:150px;padding:0 26px;gap:20px">
+  <div class="ico" style="width:96px;height:96px;border-radius:26px;font-size:44px;background:linear-gradient(135deg,rgba(155,140,255,.6),rgba(255,120,180,.5))">▶</div>
+  <div><div style="font-size:32px;font-weight:700">Видеолар</div><div class="lbl">5 клип · 36 сек</div></div>
+</div>
+<div id="timer" class="g" style="left:540px;top:150px;width:480px;height:250px;padding:30px 34px">
+  <div class="lbl">⏱ Монтаж уақыты</div>
+  <div class="row" style="align-items:baseline;gap:12px;margin-top:6px"><div id="tmin" class="big" style="font-size:110px;line-height:1.05;font-variant-numeric:tabular-nums">00:00</div><div style="font-size:30px;font-weight:600">мин</div></div>
+  <div class="track" style="height:12px;margin-top:14px;flex:none"><div class="bar" id="tbar" style="background:#fff"></div></div>
+</div>
+<div id="done" class="g pill row" style="left:72px;top:290px;height:96px;padding:0 14px 0 40px;gap:26px">
+  <div style="font-size:38px;font-weight:700;letter-spacing:.5px">10 минут!</div><div class="check"><svg width="30" height="30" viewBox="0 0 24 24"><path id="ck" d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26" stroke-dashoffset="26"/></svg></div>
+</div>
+
+<!-- S3 -->
+<div id="save" class="g row" style="left:52px;top:96px;width:620px;height:130px;padding:0 30px;gap:22px;border-radius:65px">
+  <div style="flex:1"><div style="font-size:34px;font-weight:700">Уақытты үнемдеу</div><div class="lbl" id="savelbl">Өшірулі</div></div>
+  <div class="toggle" id="tg"><div class="knob" id="kn"></div></div>
+</div>
+<div id="qual" class="g" style="left:604px;top:250px;width:416px;height:180px;padding:26px 30px">
+  <div class="lbl">Сапалы монтаж</div>
+  <div class="row" style="gap:14px;margin-top:10px"><div class="big" style="font-size:64px">4K</div>
+   <div style="padding:6px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.6);font-weight:700;font-size:24px">HDR</div></div>
+  <div id="stars" style="font-size:28px;letter-spacing:4px;margin-top:4px">★★★★★</div>
+</div>
+<div id="why" class="g pill row" style="left:52px;top:260px;width:520px;height:96px;padding:0 12px 0 36px;gap:16px">
+  <div id="whytxt" style="flex:1;font-size:30px;font-weight:600;white-space:nowrap;overflow:hidden">Неге қолданбасқа?</div>
+  <div style="width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:32px">🔍</div>
+</div>
+
+<!-- S4 -->
+<div id="pc" class="g row" style="left:52px;top:96px;width:620px;height:170px;padding:0 30px;gap:24px">
+  <div class="ico" style="width:104px;height:104px;border-radius:30px;font-size:54px">💻</div>
+  <div style="flex:1"><div style="font-size:32px;font-weight:700">Қымбат компьютер</div>
+  <div class="row" style="gap:14px;margin-top:6px"><div class="big" style="font-size:40px;position:relative">2 000 000 ₸<div id="strike" style="position:absolute;left:-4px;top:52%;height:4px;background:#ff5a5f;border-radius:2px;width:0"></div></div></div></div>
+</div>
+<div id="nope" class="g pill row" style="left:690px;top:130px;height:96px;padding:0 34px 0 14px;gap:16px">
+  <div style="width:68px;height:68px;border-radius:50%;background:rgba(255,90,95,.85);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700">✕</div>
+  <div style="font-size:32px;font-weight:700">Керегі жоқ</div>
+</div>
+<div id="phone" class="g row" style="left:300px;top:300px;width:720px;height:140px;padding:0 20px 0 26px;gap:22px;border-radius:70px">
+  <div class="ico" style="width:92px;height:92px;border-radius:46px;font-size:48px">📱</div>
+  <div style="flex:1"><div style="font-size:32px;font-weight:700">Күнделікті телефон</div><div class="lbl">Монтаждауға жеткілікті</div></div>
+  <div class="check" style="width:84px;height:84px;background:rgba(80,220,140,.45)"><svg width="40" height="40" viewBox="0 0 24 24"><path id="ck2" d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26" stroke-dashoffset="26"/></svg></div>
+</div>
+
+<!-- S5 -->
+<div id="ai" class="g pill row" style="left:52px;top:96px;height:100px;padding:0 40px 0 16px;gap:18px">
+  <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#9b8cff,#ff7ab6,#ffc36b);display:flex;align-items:center;justify-content:center;font-size:36px">✦</div>
+  <div style="font-size:34px;font-weight:700">Нейрожелі</div>
+</div>
+<div id="vm" class="g pill row" style="left:520px;top:96px;height:100px;padding:0 40px 0 16px;gap:18px">
+  <div style="width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:32px">🎬</div>
+  <div style="font-size:34px;font-weight:700">Видеомонтаж</div>
+</div>
+<div id="cmt" class="g" style="left:52px;top:224px;width:830px;height:200px;padding:26px 30px">
+  <div class="row" style="gap:16px"><div style="width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#7aa7ff,#9b8cff);display:flex;align-items:center;justify-content:center;font-size:28px">💬</div>
+   <div style="font-size:28px;font-weight:700">Комментарийге жазыңыз</div></div>
+  <div class="row" style="margin-top:20px;height:74px;border-radius:37px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:0 10px 0 30px">
+    <div style="flex:1;font-size:34px;font-weight:700;letter-spacing:1px"><span id="typed"></span><span id="caret" style="font-weight:300">|</span></div>
+    <div id="send" style="width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:26px">➤</div>
+  </div>
+</div>
+<div id="heart" class="g" style="left:906px;top:236px;width:114px;height:114px;border-radius:36px;display:flex;align-items:center;justify-content:center;font-size:52px">🤍<div class="badge" id="hc">68</div></div>
+<div id="info" class="g row" style="left:150px;top:96px;width:772px;height:96px;padding:0 24px 0 16px;gap:18px;border-radius:30px">
+  <div class="ico" style="background:rgba(120,160,255,.4)">📩</div>
+  <div style="flex:1"><div style="font-size:30px;font-weight:700">Толық ақпарат</div><div class="lbl" style="font-size:21px">Сізге жіберіледі</div></div>
+  <div class="lbl" style="font-size:20px">қазір</div>
+</div>
+
+</div>
+<style>
+#ph3d{position:absolute;left:375px;top:955px;width:250px;height:500px;opacity:0}
+#ph3d .scene{position:absolute;inset:0;perspective:1400px}
+#ph3d .ph{position:absolute;inset:0;transform-style:preserve-3d}
+#ph3d .face{position:absolute;backface-visibility:hidden}
+#ph3d .front,#ph3d .back{width:250px;height:500px;border-radius:44px}
+#ph3d .front{transform:translateZ(13px);background:#0d0d12;padding:10px;box-shadow:inset 0 0 0 2px #3a3a48}
+#ph3d .back{transform:rotateY(180deg) translateZ(13px);background:linear-gradient(145deg,#c9c3ff,#8f86e8 45%,#5b4fc9);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+#ph3d .side{width:26px;height:470px;top:15px;left:112px;background:linear-gradient(90deg,#6b62d6,#a9a2f5,#6b62d6)}
+#ph3d .sr{transform:rotateY(90deg) translateZ(124px)}
+#ph3d .sl{transform:rotateY(-90deg) translateZ(124px)}
+#ph3d .tb{width:220px;height:26px;left:15px;top:237px;background:linear-gradient(#a9a2f5,#6b62d6)}
+#ph3d .st{transform:rotateX(90deg) translateZ(249px)}
+#ph3d .sb{transform:rotateX(-90deg) translateZ(249px)}
+#ph3d .scr{width:100%;height:100%;border-radius:35px;overflow:hidden;position:relative;
+  background:radial-gradient(circle at 50% 35%,#4b3cff 0%,#2a1a7a 45%,#0b0820 100%)}
+#ph3d .isl{position:absolute;top:14px;left:50%;width:76px;height:22px;margin-left:-38px;border-radius:12px;background:#000}
+#ph3d .glow{position:absolute;left:-40px;right:-40px;bottom:-70px;height:110px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(160,140,255,.75),rgba(160,140,255,0) 70%);filter:blur(6px)}
+#ph3d .spark{position:absolute;color:#fff;font-size:34px;text-shadow:0 0 12px #b9a8ff}
+</style>
+<div id="ph3d">
+ <div class="glow" id="phglow"></div>
+ <div class="scene"><div class="ph" id="ph">
+  <div class="face front"><div class="scr">
+    <div class="isl"></div>
+    <svg viewBox="0 0 230 300" style="position:absolute;left:0;top:70px;width:230px;height:300px">
+     <defs><linearGradient id="ng" x1="0" x2="1"><stop offset="0" stop-color="#7cf3ff"/><stop offset=".5" stop-color="#b48cff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient>
+     <filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+     <g id="nnlines" stroke="url(#ng)" stroke-width="2" opacity=".7"></g>
+     <g id="nnnodes" filter="url(#gl)"></g>
+    </svg>
+    <div style="position:absolute;left:0;right:0;bottom:62px;text-align:center;font-weight:800;font-size:46px;letter-spacing:2px;background:linear-gradient(90deg,#7cf3ff,#b48cff,#ff7ac8);-webkit-background-clip:text;color:transparent">AI</div>
+    <div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font-weight:700;font-size:24px;color:#fff">Нейрожелі</div>
+  </div></div>
+  <div class="face back"><div style="position:absolute;top:22px;left:22px;width:96px;height:96px;border-radius:28px;background:rgba(255,255,255,.25);border:1.5px solid rgba(255,255,255,.6)">
+     <div style="position:absolute;top:12px;left:12px;width:32px;height:32px;border-radius:50%;background:#1a1730;box-shadow:0 0 0 4px rgba(255,255,255,.4)"></div>
+     <div style="position:absolute;top:50px;left:12px;width:32px;height:32px;border-radius:50%;background:#1a1730;box-shadow:0 0 0 4px rgba(255,255,255,.4)"></div>
+     <div style="position:absolute;top:30px;left:52px;width:32px;height:32px;border-radius:50%;background:#1a1730;box-shadow:0 0 0 4px rgba(255,255,255,.4)"></div></div>
+     <div style="position:absolute;bottom:170px;left:0;right:0;text-align:center;font-size:64px;color:rgba(255,255,255,.85)">✦</div></div>
+  <div class="face side sr"></div><div class="face side sl"></div>
+  <div class="face tb st"></div><div class="face tb sb"></div>
+ </div></div>
+ <div class="spark" id="sp1" style="left:-50px;top:60px">✦</div>
+ <div class="spark" id="sp2" style="left:262px;top:150px;font-size:26px">✦</div>
+ <div class="spark" id="sp3" style="left:-30px;top:330px;font-size:22px">✦</div>
+</div>
+
+
+<style>
+.stk{position:absolute;width:330px;height:330px;opacity:0;will-change:transform,opacity}
+.stk img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45)) drop-shadow(0 0 18px rgba(170,150,255,.55))}
+.stk .tag{position:absolute;left:50%;top:-74px;transform:translateX(-50%);height:66px;padding:0 28px;border-radius:33px;white-space:nowrap;
+ display:flex;align-items:center;font-size:30px;font-weight:700;color:#fff;
+ background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.1));backdrop-filter:blur(20px) saturate(170%);
+ border:1.5px solid rgba(255,255,255,.5);box-shadow:0 12px 30px rgba(0,0,0,.3),inset 0 1.5px 0 rgba(255,255,255,.6)}
+</style>
+<div id="stkL" class="stk"><div class="tag">📱 Айфон</div><img src="stickers/iphone_s.png"></div>
+<div id="stkR" class="stk"><div class="tag">✦ Нейросеть</div><img src="stickers/ai_s.png"></div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOut=x=>1-Math.pow(1-x,3);
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const prog=(t,a,d)=>clamp((t-a)/d);
+// card in/out times (global seconds)
+const C={
+ editor:[0.25,8.75], n_anim:[2.2,3.6], n_filt:[3.15,5.3], n_stick:[5.15,6.9], n_hours:[6.95,8.8],
+ vids:[10.55,14.3], timer:[11.6,14.3], done:[13.15,14.4],
+ save:[13.85,18.9], qual:[15.6,18.9], why:[18.2,18.95],
+ pc:[20.6,26.4], nope:[21.8,26.4], phone:[23.05,26.4],
+ ai:[29.2,34.5], vm:[30.0,34.5], cmt:[32.3,36.3], heart:[32.8,36.3], info:[34.6,36.3]
+};
+function show(id,t){
+ const [a,b]=C[id]; const el=$(id);
+ const pi=prog(t,a,0.5), po=prog(t,b-0.32,0.32);
+ if(t<a||t>b){el.style.opacity=0;return 0}
+ const s=(0.72+0.28*back(pi))*(1-0.08*easeOut(po));
+ const y=36*(1-easeOut(pi))-14*easeOut(po);
+ el.style.opacity=clamp(pi*2.2)*(1-po);
+ el.style.transform=`translateY(${y}px) scale(${s})`;
+ el.style.filter=pi<1?`blur(${8*(1-easeOut(pi))}px)`:(po>0?`blur(${5*po}px)`:'none');
+ return pi;
+}
+const pad=n=>String(Math.floor(n)).padStart(2,'0');
+function setTime(t){
+ for(const k in C) show(k,t);
+ stickers(t);
+ // editor
+ const e=clamp((t-0.25)/8.5);
+ const secs=Math.pow(e,2.2)*4.62*3600; // clock races up to ~4.6h
+ $('clock').textContent=`${pad(secs/3600)}:${pad(secs/60%60)}:${pad(secs%60)}`;
+ $('clock').style.color=secs>3*3600?'#ffb3b5':'#fff';
+ $('rec').style.opacity=(Math.floor(t*2)%2)?1:.35;
+ $('b0').style.width=(20+80*easeOut(prog(t,0.4,1.4)))+'%';
+ $('b1').style.left='12%';$('b1').style.width=(70*easeOut(prog(t,2.0,1.0)))+'%';
+ $('b2').style.left='30%';$('b2').style.width=(55*easeOut(prog(t,3.15,1.0)))+'%';
+ $('b3').style.left='22%';$('b3').style.width=(48*easeOut(prog(t,5.15,1.0)))+'%';
+ $('playhead').style.left=(150+ (968-68-150-16)*((t*0.37)%1))+'px';
+ $('fk').style.left=(86*(0.5+0.5*Math.sin((t-3.15)*3)))+'px';
+ const h=Math.min(4.62, 1+(t-6.95)*2.4);
+ $('hrs').textContent=Math.max(1,Math.floor(h))+' сағ';
+ // timer 0 -> 10:00
+ const tp=easeOut(prog(t,11.7,1.6));
+ const ts=tp*600; $('tmin').textContent=`${pad(ts/60)}:${pad(ts%60)}`;
+ $('tbar').style.width=(tp*100)+'%';
+ $('ck').style.strokeDashoffset=26*(1-easeOut(prog(t,13.4,0.4)));
+ // toggle
+ const tg=easeOut(prog(t,14.45,0.35));
+ $('kn').style.left=(6+52*tg)+'px';
+ $('tg').style.background=`rgba(${Math.round(255-175*tg)},${Math.round(255-35*tg)},${Math.round(255-115*tg)},${0.18+0.42*tg})`;
+ $('savelbl').textContent=tg>0.5?'Қосулы · On':'Өшірулі · Off';
+ const st=Math.floor(clamp((t-15.9)/0.8)*5); $('stars').innerHTML='<span>'+'★'.repeat(st)+'</span><span style="opacity:.3">'+'★'.repeat(5-st)+'</span>';
+ // strike
+ $('strike').style.width=(easeOut(prog(t,21.85,0.4))*108)+'%';
+ $('ck2').style.strokeDashoffset=26*(1-easeOut(prog(t,23.9,0.4)));
+ // typing
+ const word='МОНТАЖ'; const n=Math.floor(clamp((t-33.0)/0.9)*word.length);
+ $('typed').textContent=word.slice(0,n);
+ $('caret').style.opacity=(Math.floor(t*2.5)%2)?1:0;
+ $('send').style.background=n>=word.length?'rgba(120,170,255,.85)':'rgba(255,255,255,.25)';
+ const hc=68+Math.floor(clamp((t-33.0)/3.2)*41); $('hc').textContent=hc;
+ $('heart').firstChild.textContent=t>33.9?'❤️':'🤍';
+}
+
+// neural net
+(function(){const L=[[115],[50,115,180],[35,85,145,195],[70,160]],ys=[20,85,150,215];let ln='',nd='';
+ for(let i=0;i<L.length-1;i++)for(const a of L[i])for(const b of L[i+1])ln+=`<line x1="${a}" y1="${ys[i]}" x2="${b}" y2="${ys[i+1]}"/>`;
+ L.forEach((r,i)=>r.forEach((x,j)=>nd+=`<circle class="nn" data-k="${i*4+j}" cx="${x}" cy="${ys[i]}" r="${i==0?16:11}" fill="url(#ng)"/>`));
+ $('nnlines').innerHTML=ln;$('nnnodes').innerHTML=nd;})();
+function phone(t){
+ const pi=clamp((t-4.75)/0.5); const a=(t-4.75)*165; // deg
+ const bob=Math.sin(t*3.2)*12;
+ $('ph').style.transform=`translateY(${bob}px) rotateX(${8+4*Math.sin(t*2)}deg) rotateY(${a-30}deg) rotateZ(${-6*Math.sin(t*1.7)}deg)`;
+ $('phglow').style.opacity=0.6+0.4*Math.sin(t*6);
+ document.querySelectorAll('.nn').forEach(c=>{const k=+c.dataset.k;c.setAttribute('opacity',0.45+0.55*Math.max(0,Math.sin(t*7-k*0.9)))});
+ [['sp1',0],['sp2',2],['sp3',4]].forEach(([id,o])=>{const v=Math.max(0,Math.sin(t*4+o));$(id).style.opacity=v;$(id).style.transform=`scale(${0.5+v*0.7}) rotate(${t*90}deg)`});
+}
+
+const KF=[[3.83,255,1469,764,1483],[4.5,241,1496,724,1469],[5.17,134,1469,737,1483],[5.83,174,1442,804,1416],[6.4,174,1456,750,1469]];
+function palm(t){ if(t<=KF[0][0])return KF[0].slice(1); if(t>=KF[KF.length-1][0])return KF[KF.length-1].slice(1);
+ for(let i=0;i<KF.length-1;i++){const a=KF[i],b=KF[i+1]; if(t<=b[0]){let u=(t-a[0])/(b[0]-a[0]);u=u*u*(3-2*u);return a.slice(1).map((v,k)=>v+(b[k+1]-v)*u)}}}
+function stickers(t){
+ const [lx,ly,rx,ry]=palm(t);
+ [['stkL',lx,ly,3.9,0],['stkR',rx,ry,4.05,1.3]].forEach(([id,x,y,a,ph])=>{
+  const el=$(id), b=6.45, S=330;
+  if(t<a||t>b){el.style.opacity=0;return}
+  const pi=clamp((t-a)/0.55), po=clamp((t-(b-0.3))/0.3);
+  const sc=(0.3+0.7*back(pi))*(1-0.5*easeOut(po));
+  const bob=Math.sin((t+ph)*3.4)*10, rot=Math.sin((t+ph)*2.1)*6 + (1-easeOut(pi))*(id=='stkL'?-25:25);
+  const cx=Math.max(200,Math.min(860,x)), cy=y-S/2-6+bob+40*(1-easeOut(pi));
+  el.style.left=(cx-S/2)+'px'; el.style.top=(cy-S/2)+'px';
+  el.style.opacity=clamp(pi*2.5)*(1-po);
+  el.style.transform=`scale(${sc}) rotate(${rot}deg)`;
+  el.style.transformOrigin='50% 100%';
+ });
+}
+window.setTime=setTime;
+window.loadFrame=src=>new Promise(r=>{const i=$('bg');i.onload=()=>r();i.src=src;});
+</script>
+</body></html>

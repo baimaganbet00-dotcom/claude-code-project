@@ -1,0 +1,13 @@
+# build output and temporary render frames
+frames/
+out/
+out16/
+outb/
+prev*/
+*.wav
+base.mp4
+*.skill
+node_modules/
+__pycache__/
+.env
+.env.*

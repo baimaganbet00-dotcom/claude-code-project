@@ -1,0 +1,196 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Inter",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+#grid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:48px 48px;
+ -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 30%,transparent 80%)}
+.g{position:absolute;border-radius:44px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 55%,rgba(255,255,255,.09));
+ backdrop-filter:blur(36px) saturate(180%);border:1.5px solid rgba(255,255,255,.22);
+ box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06)}
+.disp{font-family:"Inter Display","Inter";font-weight:800}
+.lbl{font-size:28px;font-weight:600;color:rgba(255,255,255,.6)}
+.node{position:absolute;top:500px;width:104px;height:104px;margin-left:-52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px}
+.card{position:absolute;left:90px;top:730px;width:900px;height:700px;padding:48px 52px;opacity:0}
+.row{display:flex;align-items:center}
+.chip{height:70px;border-radius:35px;padding:0 28px;display:flex;align-items:center;gap:12px;font-size:28px;font-weight:700;
+ background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22)}
+.track{position:relative;height:44px;border-radius:14px;background:rgba(255,255,255,.07);overflow:hidden;flex:1}
+.bar{position:absolute;top:0;bottom:0;border-radius:14px}
+.tg{width:110px;height:62px;border-radius:31px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);position:relative;flex:none}
+.kn{position:absolute;top:5px;left:6px;width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.ck{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;border:2px solid rgba(255,255,255,.3)}
+</style></head><body>
+<div class="orb" id="o1" style="width:700px;height:700px;background:#6d4bff"></div>
+<div class="orb" id="o2" style="width:620px;height:620px;background:#1f7bff"></div>
+<div class="orb" id="o3" style="width:560px;height:560px;background:#ff7a2e"></div>
+<div id="grid"></div>
+
+<div id="title" style="position:absolute;left:0;right:0;top:220px;text-align:center">
+ <div class="disp" id="t1" style="font-size:104px;letter-spacing:2px"></div>
+ <div class="disp" id="t2" style="font-size:66px;letter-spacing:1px;margin-top:6px;background:linear-gradient(90deg,#8fb6ff,#c3a6ff,#ffb26b);-webkit-background-clip:text;color:transparent"></div>
+</div>
+
+<div id="stepper">
+ <div style="position:absolute;left:150px;width:780px;top:549px;height:6px;border-radius:3px;background:rgba(255,255,255,.12)"></div>
+ <div id="fill" style="position:absolute;left:150px;width:0;top:549px;height:6px;border-radius:3px;background:linear-gradient(90deg,#4f8dff,#a17cff,#ff9a3d);box-shadow:0 0 16px rgba(160,124,255,.9)"></div>
+</div>
+<div id="steplbl" style="position:absolute;left:0;right:0;top:640px;text-align:center;font-size:34px;font-weight:700;letter-spacing:.5px"></div>
+
+<!-- 1 Идея -->
+<div class="g card" id="c1">
+ <div class="row" style="gap:16px"><div class="lbl">💡 Новая идея</div><div class="lbl" style="margin-left:auto;font-size:24px">Заметки · сейчас</div></div>
+ <div style="position:relative;height:300px;margin-top:10px">
+  <div id="bulbglow" style="position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,110,.9),rgba(255,170,60,.25) 45%,transparent 70%)"></div>
+  <div id="bulb" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:170px;filter:drop-shadow(0 0 30px rgba(255,200,90,.9))">💡</div>
+ </div>
+ <div style="margin-top:20px;height:200px;border-radius:30px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);padding:30px 34px;font-size:40px;font-weight:700;line-height:1.3">
+  <span id="typed1"></span><span id="caret1" style="font-weight:300">|</span></div>
+</div>
+
+<!-- 2 Сценарий -->
+<div class="g card" id="c2">
+ <div class="row"><div class="lbl">✍️ Сценарий.doc</div><div class="lbl" style="margin-left:auto;font-size:24px">4 блока</div></div>
+ <div id="lines" style="margin-top:34px;display:flex;flex-direction:column;gap:22px"></div>
+</div>
+
+<!-- 3 Съёмка -->
+<div class="g card" id="c3" style="padding:0;overflow:hidden">
+ <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(90,110,255,.25),transparent 70%)"></div>
+ <div id="vf" style="position:absolute;left:60px;top:60px;right:60px;bottom:60px">
+  <div style="position:absolute;left:0;top:0;width:70px;height:70px;border-left:5px solid #fff;border-top:5px solid #fff;border-radius:18px 0 0 0"></div>
+  <div style="position:absolute;right:0;top:0;width:70px;height:70px;border-right:5px solid #fff;border-top:5px solid #fff;border-radius:0 18px 0 0"></div>
+  <div style="position:absolute;left:0;bottom:0;width:70px;height:70px;border-left:5px solid #fff;border-bottom:5px solid #fff;border-radius:0 0 0 18px"></div>
+  <div style="position:absolute;right:0;bottom:0;width:70px;height:70px;border-right:5px solid #fff;border-bottom:5px solid #fff;border-radius:0 0 18px 0"></div>
+ </div>
+ <div id="focus" style="position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px;border:3px solid #ffd36b;border-radius:16px"></div>
+ <div class="row" style="position:absolute;left:100px;top:100px;gap:14px;font-size:34px;font-weight:800"><div id="rec" style="width:28px;height:28px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 18px #ff3b3b"></div>REC <span id="tc" style="font-variant-numeric:tabular-nums;margin-left:8px">00:00</span></div>
+ <div class="chip" style="position:absolute;right:100px;top:90px;height:60px;font-size:24px">4K · 60 fps</div>
+ <div style="position:absolute;left:0;right:0;bottom:110px;display:flex;justify-content:center"><div style="width:120px;height:120px;border-radius:50%;border:6px solid #fff;display:flex;align-items:center;justify-content:center"><div id="shut" style="width:86px;height:86px;background:#ff3b3b"></div></div></div>
+</div>
+
+<!-- 4 Монтаж -->
+<div class="g card" id="c4">
+ <div class="row"><div class="lbl">✂️ Монтаж</div><div class="chip" style="margin-left:auto;height:58px;font-size:24px;background:linear-gradient(90deg,rgba(120,100,255,.5),rgba(255,120,180,.4))">✦ AI монтаж</div></div>
+ <div style="position:relative;margin-top:44px;display:flex;flex-direction:column;gap:24px">
+  <div class="row"><div style="width:170px;font-size:28px;font-weight:600;color:rgba(255,255,255,.75)">Видео</div><div class="track"><div class="bar" id="m0" style="left:0;background:linear-gradient(90deg,#5b8cff,#9b8cff)"></div></div></div>
+  <div class="row"><div style="width:170px;font-size:28px;font-weight:600;color:rgba(255,255,255,.75)">Текст</div><div class="track"><div class="bar" id="m1" style="left:12%;background:linear-gradient(90deg,#ff8fb1,#ffb27a)"></div></div></div>
+  <div class="row"><div style="width:170px;font-size:28px;font-weight:600;color:rgba(255,255,255,.75)">Эффекты</div><div class="track"><div class="bar" id="m2" style="left:28%;background:linear-gradient(90deg,#6fe3c6,#5cc8ff)"></div></div></div>
+  <div class="row"><div style="width:170px;font-size:28px;font-weight:600;color:rgba(255,255,255,.75)">Звук</div><div class="track"><div class="bar" id="m3" style="left:0;background:linear-gradient(90deg,#ffd66b,#ff9f5a)"></div></div></div>
+  <div id="ph" style="position:absolute;top:-12px;bottom:-12px;width:4px;background:#fff;border-radius:2px;box-shadow:0 0 14px #fff"></div>
+ </div>
+ <div class="row" style="margin-top:46px;gap:16px;font-size:30px;font-weight:700"><span class="lbl" style="font-size:28px">Таймлайн</span><span id="mtc" style="margin-left:auto;font-variant-numeric:tabular-nums">00:00 / 00:36</span></div>
+</div>
+
+<!-- 5 Звук и эффекты -->
+<div class="g card" id="c5">
+ <div class="row"><div class="lbl">🎵 Звук и эффекты</div></div>
+ <div id="wave" style="margin-top:34px;height:180px;display:flex;align-items:center;gap:9px;justify-content:center"></div>
+ <div style="margin-top:30px;display:flex;flex-direction:column;gap:20px">
+  <div class="row" style="font-size:34px;font-weight:700">✨ Эффекты<div class="tg" style="margin-left:auto" id="tg0"><div class="kn"></div></div></div>
+  <div class="row" style="font-size:34px;font-weight:700">🎵 Музыка<div class="tg" style="margin-left:auto" id="tg1"><div class="kn"></div></div></div>
+  <div class="row" style="font-size:34px;font-weight:700">💬 Субтитры<div class="tg" style="margin-left:auto" id="tg2"><div class="kn"></div></div></div>
+ </div>
+</div>
+
+<!-- 6 Готово -->
+<div class="g card" id="c6" style="display:flex;gap:44px;align-items:center">
+ <div style="width:300px;height:590px;border-radius:52px;flex:none;position:relative;overflow:hidden;border:6px solid rgba(255,255,255,.85);
+   background:linear-gradient(160deg,#3a2bb8,#7a3bd6 45%,#ff7a59)">
+  <div style="position:absolute;top:14px;left:50%;width:90px;height:26px;margin-left:-45px;border-radius:13px;background:#000"></div>
+  <div id="play" style="position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.7);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:46px;padding-left:8px">▶</div>
+  <div style="position:absolute;right:14px;bottom:120px;display:flex;flex-direction:column;gap:20px;align-items:center;font-size:20px;font-weight:700">
+   <div style="text-align:center"><div style="font-size:42px" id="hrt">🤍</div><div id="likes">0</div></div>
+   <div style="text-align:center"><div style="font-size:38px">💬</div><div id="cmts">0</div></div>
+  </div>
+  <div style="position:absolute;left:18px;right:18px;bottom:28px;height:6px;border-radius:3px;background:rgba(255,255,255,.3)"><div id="pp" style="height:100%;width:0;border-radius:3px;background:#fff"></div></div>
+ </div>
+ <div style="flex:1">
+  <div class="lbl">🚀 Экспорт</div>
+  <div class="disp" id="pct" style="font-size:120px;line-height:1.05;font-variant-numeric:tabular-nums">0%</div>
+  <div class="track" style="flex:none;height:16px;margin-top:10px"><div class="bar" id="exb" style="left:0;width:0;background:linear-gradient(90deg,#4f8dff,#a17cff,#ff9a3d)"></div></div>
+  <div id="done" class="chip" style="margin-top:34px;height:84px;font-size:34px;opacity:0;background:rgba(80,220,140,.28);border-color:rgba(120,255,170,.6)">Готово<div class="ck" style="background:rgba(80,220,140,.8);border-color:#fff">✓</div></div>
+  <div id="views" class="lbl" style="margin-top:26px;font-size:30px;opacity:0">👁 <span id="vn">0</span> просмотров</div>
+ </div>
+</div>
+
+<div id="final" class="g" style="left:140px;top:860px;width:800px;height:150px;border-radius:75px;display:flex;align-items:center;justify-content:center;gap:18px;font-size:44px;font-weight:800;opacity:0">
+ 🚀 Готов к публикации</div>
+
+<script>
+const $=id=>document.getElementById(id), cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-x,3), sm=u=>u*u*(3-2*u);
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const P=(t,a,d)=>cl((t-a)/d);
+const ICONS=['💡','✍️','🎬','✂️','🎵','🚀'], NAMES=['Идея','Сценарий','Съёмка','Монтаж','Звук и эффекты','Готовый ролик'];
+const X0=150, DX=156, S0=1.5, SD=1.6; // scene i starts at S0+i*SD
+const stepper=$('stepper');
+ICONS.forEach((ic,i)=>{const d=document.createElement('div');d.className='g node';d.id='n'+i;d.style.left=(X0+i*DX)+'px';d.textContent=ic;stepper.appendChild(d)});
+const LINES=['Хук — первые 3 секунды','Проблема зрителя','Решение и пример','Призыв к действию'];
+$('lines').innerHTML=LINES.map((l,i)=>`<div class="row" id="ln${i}" style="gap:22px;height:88px;padding:0 26px;border-radius:26px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);font-size:34px;font-weight:700"><div class="ck" id="lc${i}">${i+1}</div>${l}</div>`).join('');
+$('wave').innerHTML=Array.from({length:30},(_,i)=>`<div class="wb" style="width:16px;border-radius:8px;background:linear-gradient(#8fb6ff,#c3a6ff,#ffb26b)"></div>`).join('');
+const pad=n=>String(Math.floor(n)).padStart(2,'0');
+function pop(el,t,a,b,dir=1){ // spring in at a, out at b
+ if(t<a||t>b){el.style.opacity=0;return 0}
+ const pi=P(t,a,0.55), po=P(t,b-0.35,0.35);
+ const s=(0.8+0.2*back(pi))*(1-0.06*eo(po));
+ el.style.opacity=cl(pi*2)*(1-po);
+ el.style.transform=`translateY(${50*(1-eo(pi))-40*eo(po)}px) scale(${s})`;
+ el.style.filter=(pi<1||po>0)?`blur(${10*(1-eo(pi))+8*po}px)`:'none';
+ return pi;
+}
+function typeText(t,a,txt,speed=0.045){return txt.slice(0,Math.floor(cl((t-a)/(txt.length*speed))*txt.length))}
+function setTime(t){
+ // orbs drift
+ $('o1').style.transform=`translate(${-120+160*Math.sin(t*.35)}px,${300+120*Math.cos(t*.3)}px)`;
+ $('o2').style.transform=`translate(${520+140*Math.cos(t*.28)}px,${880+160*Math.sin(t*.33)}px)`;
+ $('o3').style.transform=`translate(${180+200*Math.sin(t*.25+1)}px,${1300+120*Math.cos(t*.4)}px)`;
+ // title typing
+ $('t1').textContent=typeText(t,0.15,'ОТ ИДЕИ',0.07);
+ $('t2').textContent=typeText(t,0.75,'ДО ГОТОВОГО РОЛИКА',0.035);
+ const ft=P(t,11.0,0.6); $('title').style.transform=`translateY(${ft*300}px) scale(${1+0.12*eo(ft)})`;
+ $('t2').style.filter=t>11?`drop-shadow(0 0 ${20*Math.abs(Math.sin(t*3))}px rgba(255,170,90,.8))`:'none';
+ // stepper
+ const cur=Math.floor((t-S0)/SD);
+ ICONS.forEach((_,i)=>{const n=$('n'+i); const ap=P(t,0.9+i*0.08,0.45);
+  const active=(cur===i&&t<S0+6*SD), passed=t>=S0+i*SD;
+  n.style.opacity=ap; n.style.transform=`scale(${(0.5+0.5*back(ap))*(active?1.18:1)})`;
+  n.style.borderColor=passed?'rgba(255,255,255,.75)':'rgba(255,255,255,.22)';
+  n.style.boxShadow=passed?`0 0 ${active?40:18}px rgba(160,130,255,${active?.95:.6}),inset 0 1.5px 0 rgba(255,255,255,.5)`:'';
+  n.style.background=passed?'linear-gradient(135deg,rgba(150,120,255,.55),rgba(255,140,80,.35))':'';
+ });
+ const fp=cl((t-S0)/(5*SD+0.6)); $('fill').style.width=(780*sm(fp))+'px';
+ $('stepper').style.opacity=1-P(t,10.9,0.4);
+ const sl=$('steplbl');
+ if(t>=S0&&t<S0+6*SD){const k=cur, lp=P(t,S0+k*SD,0.4);sl.textContent=`${String(k+1).padStart(2,'0')} · ${NAMES[k]}`;sl.style.opacity=lp*(1-P(t,S0+(k+1)*SD-0.25,0.25));sl.style.transform=`translateY(${16*(1-eo(lp))}px)`}else sl.style.opacity=0;
+ // cards
+ for(let i=0;i<6;i++) pop($('c'+(i+1)),t,S0+i*SD,S0+(i+1)*SD+(i==5?0.3:0.15));
+ // 1 idea
+ let a=S0; $('typed1').textContent=typeText(t,a+0.5,'Снять Reels про монтаж',0.04);
+ $('caret1').style.opacity=Math.floor(t*3)%2;
+ const bg=P(t,a+0.15,0.5); $('bulb').style.transform=`translate(-50%,-50%) scale(${0.4+0.6*back(bg)}) rotate(${Math.sin(t*5)*5}deg)`;
+ $('bulbglow').style.opacity=bg*(0.65+0.35*Math.sin(t*8)); $('bulbglow').style.transform=`scale(${0.9+0.15*Math.sin(t*4)})`;
+ // 2 script
+ a=S0+SD; LINES.forEach((_,i)=>{const p=P(t,a+0.3+i*0.28,0.35);const ln=$('ln'+i);ln.style.opacity=p;ln.style.transform=`translateX(${-40*(1-eo(p))}px)`;
+  const c=P(t,a+0.55+i*0.28,0.2);const ck=$('lc'+i);ck.textContent=c>0.5?'✓':String(i+1);ck.style.background=c>0.5?'rgba(80,220,140,.8)':'transparent';ck.style.borderColor=c>0.5?'#fff':'rgba(255,255,255,.3)'});
+ // 3 shoot
+ a=S0+2*SD; const rs=cl((t-a-0.3)/1.3); $('tc').textContent=`00:${pad(rs*36)}`;
+ $('rec').style.opacity=Math.floor(t*2.5)%2?1:.25;
+ const fc=P(t,a+0.2,0.5); $('focus').style.transform=`scale(${1.5-0.5*eo(fc)})`;$('focus').style.opacity=fc*(Math.floor(t*4)%2?1:.5);
+ $('shut').style.borderRadius=(t>a+0.4?14:43)+'px'; $('shut').style.transform=`scale(${t>a+0.4?0.55:1})`;
+ // 4 edit
+ a=S0+3*SD; [[0,0.3,100],[1,0.5,62],[2,0.7,50],[3,0.4,100]].forEach(([k,d,w])=>$('m'+k).style.width=(w*eo(P(t,a+d,0.6)))+'%');
+ const pp=cl((t-a-0.2)/1.4); $('ph').style.left=(170+(900-104-170)*pp)+'px'; $('mtc').textContent=`00:${pad(pp*36)} / 00:36`;
+ // 5 sound
+ a=S0+4*SD; document.querySelectorAll('.wb').forEach((b,i)=>{const amp=P(t,a+0.2,0.4);const h=20+amp*(60+70*Math.abs(Math.sin(t*7+i*0.7)*Math.cos(t*3.1+i*0.31)));b.style.height=h+'px'});
+ [0,1,2].forEach(k=>{const p=eo(P(t,a+0.5+k*0.3,0.25));const tg=$('tg'+k);tg.firstChild.style.left=(6+48*p)+'px';tg.style.background=`rgba(${255-175*p},${255-35*p},${255-115*p},${0.15+0.5*p})`});
+ // 6 done
+ a=S0+5*SD; const ex=eo(cl((t-a-0.3)/1.1)); $('pct').textContent=Math.round(ex*100)+'%'; $('exb').style.width=(ex*100)+'%';
+ const dn=P(t,a+1.4,0.4); $('done').style.opacity=dn;$('done').style.transform=`scale(${0.7+0.3*back(dn)})`;
+ const vw=P(t,a+1.6,0.3); $('views').style.opacity=vw; $('vn').textContent=(Math.floor(cl((t-a-1.6)/1.2)*12400)).toLocaleString('ru-RU');
+ $('pp').style.width=(cl((t-a-1.3)/1.5)*100)+'%'; const pl=P(t,a+1.3,0.3); $('play').style.transform=`scale(${1-0.25*pl})`;$('play').style.opacity=1-0.6*pl;
+ $('likes').textContent=Math.floor(cl((t-a-1.4)/1.3)*1280); $('cmts').textContent=Math.floor(cl((t-a-1.6)/1.1)*148); $('hrt').textContent=t>a+1.5?'❤️':'🤍';
+ // final
+ pop($('final'),t,11.4,99);
+}
+window.setTime=setTime;
+</script></body></html>

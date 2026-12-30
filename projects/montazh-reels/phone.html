@@ -1,0 +1,47 @@
+<style>
+#ph3d{position:absolute;left:375px;top:905px;width:250px;height:500px;opacity:0}
+#ph3d .scene{position:absolute;inset:0;perspective:1400px}
+#ph3d .ph{position:absolute;inset:0;transform-style:preserve-3d}
+#ph3d .face{position:absolute;backface-visibility:hidden}
+#ph3d .front,#ph3d .back{width:250px;height:500px;border-radius:44px}
+#ph3d .front{transform:translateZ(13px);background:#0d0d12;padding:10px;box-shadow:inset 0 0 0 2px #3a3a48}
+#ph3d .back{transform:rotateY(180deg) translateZ(13px);background:linear-gradient(145deg,#c9c3ff,#8f86e8 45%,#5b4fc9);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+#ph3d .side{width:26px;height:470px;top:15px;left:112px;background:linear-gradient(90deg,#6b62d6,#a9a2f5,#6b62d6)}
+#ph3d .sr{transform:rotateY(90deg) translateZ(124px)}
+#ph3d .sl{transform:rotateY(-90deg) translateZ(124px)}
+#ph3d .tb{width:220px;height:26px;left:15px;top:237px;background:linear-gradient(#a9a2f5,#6b62d6)}
+#ph3d .st{transform:rotateX(90deg) translateZ(249px)}
+#ph3d .sb{transform:rotateX(-90deg) translateZ(249px)}
+#ph3d .scr{width:100%;height:100%;border-radius:35px;overflow:hidden;position:relative;
+  background:radial-gradient(circle at 50% 35%,#4b3cff 0%,#2a1a7a 45%,#0b0820 100%)}
+#ph3d .isl{position:absolute;top:14px;left:50%;width:76px;height:22px;margin-left:-38px;border-radius:12px;background:#000}
+#ph3d .glow{position:absolute;left:-40px;right:-40px;bottom:-70px;height:110px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(160,140,255,.75),rgba(160,140,255,0) 70%);filter:blur(6px)}
+#ph3d .spark{position:absolute;color:#fff;font-size:34px;text-shadow:0 0 12px #b9a8ff}
+</style>
+<div id="ph3d">
+ <div class="glow" id="phglow"></div>
+ <div class="scene"><div class="ph" id="ph">
+  <div class="face front"><div class="scr">
+    <div class="isl"></div>
+    <svg viewBox="0 0 230 300" style="position:absolute;left:0;top:70px;width:230px;height:300px">
+     <defs><linearGradient id="ng" x1="0" x2="1"><stop offset="0" stop-color="#7cf3ff"/><stop offset=".5" stop-color="#b48cff"/><stop offset="1" stop-color="#ff7ac8"/></linearGradient>
+     <filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+     <g id="nnlines" stroke="url(#ng)" stroke-width="2" opacity=".7"></g>
+     <g id="nnnodes" filter="url(#gl)"></g>
+    </svg>
+    <div style="position:absolute;left:0;right:0;bottom:62px;text-align:center;font-weight:800;font-size:46px;letter-spacing:2px;background:linear-gradient(90deg,#7cf3ff,#b48cff,#ff7ac8);-webkit-background-clip:text;color:transparent">AI</div>
+    <div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font-weight:700;font-size:24px;color:#fff">Нейрожелі</div>
+  </div></div>
+  <div class="face back"><div style="position:absolute;top:22px;left:22px;width:96px;height:96px;border-radius:28px;background:rgba(255,255,255,.25);border:1.5px solid rgba(255,255,255,.6)">
+     <div style="position:absolute;top:12px;left:12px;width:32px;height:32px;border-radius:50%;background:#1a1730;box-shadow:0 0 0 4px rgba(255,255,255,.4)"></div>
+     <div style="position:absolute;top:50px;left:12px;width:32px;height:32px;border-radius:50%;background:#1a1730;box-shadow:0 0 0 4px rgba(255,255,255,.4)"></div>
+     <div style="position:absolute;top:30px;left:52px;width:32px;height:32px;border-radius:50%;background:#1a1730;box-shadow:0 0 0 4px rgba(255,255,255,.4)"></div></div>
+     <div style="position:absolute;bottom:170px;left:0;right:0;text-align:center;font-size:64px;color:rgba(255,255,255,.85)">✦</div></div>
+  <div class="face side sr"></div><div class="face side sl"></div>
+  <div class="face tb st"></div><div class="face tb sb"></div>
+ </div></div>
+ <div class="spark" id="sp1" style="left:-50px;top:60px">✦</div>
+ <div class="spark" id="sp2" style="left:262px;top:150px;font-size:26px">✦</div>
+ <div class="spark" id="sp3" style="left:-30px;top:330px;font-size:22px">✦</div>
+</div>

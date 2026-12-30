@@ -1,0 +1,140 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000;color:#fff}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.5}
+#grid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:48px 48px;
+ -webkit-mask-image:radial-gradient(ellipse 60% 60% at 50% 50%,#000 30%,transparent 80%)}
+.g{position:absolute;border-radius:44px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 55%,rgba(255,255,255,.07));
+ backdrop-filter:blur(36px) saturate(180%);border:1.5px solid rgba(255,255,255,.22);
+ box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,255,255,.35)}
+.node{position:absolute;top:120px;width:100px;height:100px;margin-left:-50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px}
+.nglow{position:absolute;inset:-2px;border-radius:50%;background:linear-gradient(135deg,rgba(150,120,255,.6),rgba(255,140,80,.4));border:2px solid rgba(255,255,255,.75);opacity:0}
+.nic{position:relative}
+.card{position:absolute;left:460px;top:290px;width:1000px;height:640px;padding:46px 54px;opacity:0}
+.row{display:flex;align-items:center}
+.sk{height:26px;border-radius:13px;background:rgba(255,255,255,.28)}
+.skd{height:18px;border-radius:9px;background:rgba(255,255,255,.14)}
+.track{position:relative;height:50px;border-radius:16px;background:rgba(255,255,255,.07);overflow:hidden;flex:1}
+.bar{position:absolute;top:0;bottom:0;border-radius:16px}
+.tg{width:118px;height:66px;border-radius:33px;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);position:relative;flex:none}
+.kn{position:absolute;top:6px;left:6px;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.ck{width:56px;height:56px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.3)}
+.ico{width:64px;height:64px;border-radius:20px;flex:none;display:flex;align-items:center;justify-content:center;font-size:34px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2)}
+</style></head><body>
+<div id="stepper">
+ <div style="position:absolute;left:510px;width:900px;top:167px;height:6px;border-radius:3px;background:rgba(255,255,255,.12)"></div>
+ <div id="fill" style="position:absolute;left:510px;width:0;top:167px;height:6px;border-radius:3px;background:linear-gradient(90deg,#4f8dff,#a17cff,#ff9a3d);box-shadow:0 0 16px rgba(160,124,255,.9)"></div>
+</div>
+<svg width="0" height="0"><defs><symbol id="chk" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<!-- 1 idea -->
+<div class="g card" id="c1" style="display:flex;gap:50px;align-items:center">
+ <div style="position:relative;width:340px;height:440px;flex:none">
+  <div id="bulbglow" style="position:absolute;left:50%;top:50%;width:380px;height:380px;margin:-190px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,110,.9),rgba(255,170,60,.25) 45%,transparent 70%)"></div>
+  <div id="bulb" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:200px;filter:drop-shadow(0 0 34px rgba(255,200,90,.9))">💡</div>
+ </div>
+ <div style="flex:1;height:440px;border-radius:32px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);padding:44px;display:flex;flex-direction:column;gap:28px">
+  <div class="sk" id="i0" style="width:0"></div><div class="sk" id="i1" style="width:0"></div><div class="sk" id="i2" style="width:0"></div><div class="sk" id="i3" style="width:0"></div>
+  <div class="row" style="gap:16px;margin-top:auto"><div class="ico" id="sp1">✨</div><div class="ico" id="sp2">🎯</div><div class="ico" id="sp3">🔥</div></div>
+ </div>
+</div>
+<!-- 3 shoot -->
+<div class="g card" id="c3" style="padding:0;overflow:hidden">
+ <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(90,110,255,.3),transparent 70%)"></div>
+ <div style="position:absolute;left:60px;top:60px;right:60px;bottom:60px">
+  <div style="position:absolute;left:0;top:0;width:80px;height:80px;border-left:6px solid #fff;border-top:6px solid #fff;border-radius:20px 0 0 0"></div>
+  <div style="position:absolute;right:0;top:0;width:80px;height:80px;border-right:6px solid #fff;border-top:6px solid #fff;border-radius:0 20px 0 0"></div>
+  <div style="position:absolute;left:0;bottom:0;width:80px;height:80px;border-left:6px solid #fff;border-bottom:6px solid #fff;border-radius:0 0 0 20px"></div>
+  <div style="position:absolute;right:0;bottom:0;width:80px;height:80px;border-right:6px solid #fff;border-bottom:6px solid #fff;border-radius:0 0 20px 0"></div>
+ </div>
+ <div id="focus" style="position:absolute;left:50%;top:44%;width:220px;height:220px;margin:-110px;border:3px solid #ffd36b;border-radius:18px"></div>
+ <div id="rec" style="position:absolute;left:110px;top:105px;width:36px;height:36px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 20px #ff3b3b"></div>
+ <div style="position:absolute;left:170px;top:113px;width:300px;height:20px;border-radius:10px;background:rgba(255,255,255,.15)"><div id="recbar" style="height:100%;width:0;border-radius:10px;background:#ff5a5a"></div></div>
+ <div style="position:absolute;left:0;right:0;bottom:95px;display:flex;justify-content:center"><div style="width:130px;height:130px;border-radius:50%;border:7px solid #fff;display:flex;align-items:center;justify-content:center"><div id="shut" style="width:92px;height:92px;background:#ff3b3b"></div></div></div>
+</div>
+<!-- 4 edit -->
+<div class="g card" id="c4">
+ <div style="position:relative;margin-top:18px;display:flex;flex-direction:column;gap:30px">
+  <div class="row" style="gap:24px"><div class="ico">🎞️</div><div class="track"><div class="bar" id="m0" style="left:0;background:linear-gradient(90deg,#5b8cff,#9b8cff)"></div></div></div>
+  <div class="row" style="gap:24px"><div class="ico">🔤</div><div class="track"><div class="bar" id="m1" style="left:12%;background:linear-gradient(90deg,#ff8fb1,#ffb27a)"></div></div></div>
+  <div class="row" style="gap:24px"><div class="ico">✨</div><div class="track"><div class="bar" id="m2" style="left:28%;background:linear-gradient(90deg,#6fe3c6,#5cc8ff)"></div></div></div>
+  <div class="row" style="gap:24px"><div class="ico">🎧</div><div class="track"><div class="bar" id="m3" style="left:0;background:linear-gradient(90deg,#ffd66b,#ff9f5a)"></div></div></div>
+  <div id="ph" style="position:absolute;top:-14px;bottom:-14px;width:5px;background:#fff;border-radius:3px;box-shadow:0 0 14px #fff"></div>
+ </div>
+ <div class="row" style="margin-top:48px;gap:18px;justify-content:center"><div class="ico" style="width:72px;height:72px">⏮</div><div class="ico" style="width:72px;height:72px;background:rgba(255,255,255,.25)">▶</div><div class="ico" style="width:72px;height:72px">⏭</div></div>
+</div>
+<!-- 6 done -->
+<div class="g card" id="c6" style="display:flex;gap:80px;align-items:center;justify-content:center">
+ <div style="width:290px;height:550px;border-radius:52px;flex:none;position:relative;overflow:hidden;border:6px solid rgba(255,255,255,.85);background:linear-gradient(160deg,#3a2bb8,#7a3bd6 45%,#ff7a59)">
+  <div style="position:absolute;top:14px;left:50%;width:90px;height:26px;margin-left:-45px;border-radius:13px;background:#000"></div>
+  <div id="play" style="position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:46px;padding-left:8px">▶</div>
+  <div style="position:absolute;right:16px;bottom:110px;display:flex;flex-direction:column;gap:24px;align-items:center">
+   <div id="hrt" style="font-size:44px">🤍</div><div style="font-size:40px">💬</div><div style="font-size:40px">↗️</div></div>
+  <div style="position:absolute;left:18px;right:18px;bottom:28px;height:6px;border-radius:3px;background:rgba(255,255,255,.3)"><div id="pp" style="height:100%;width:0;border-radius:3px;background:#fff"></div></div>
+  <div id="hearts"></div>
+ </div>
+ <div style="position:relative;width:300px;height:300px">
+  <svg viewBox="0 0 100 100" style="position:absolute;inset:0;transform:rotate(-90deg)"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7"/>
+   <defs><linearGradient id="rg"><stop offset="0" stop-color="#4f8dff"/><stop offset=".5" stop-color="#a17cff"/><stop offset="1" stop-color="#ff9a3d"/></linearGradient></defs>
+   <circle id="ring" cx="50" cy="50" r="44" fill="none" stroke="url(#rg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg>
+  <div id="okc" style="position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px;border-radius:50%;background:rgba(80,220,140,.85);box-shadow:0 0 50px rgba(80,220,140,.8);display:flex;align-items:center;justify-content:center;opacity:0">
+   <svg width="100" height="100"><use href="#chk"/></svg></div>
+  <div id="upl" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:90px">⬆️</div>
+ </div>
+</div>
+<!-- final -->
+<div id="final" style="position:absolute;left:50%;top:560px;width:300px;height:300px;margin:-150px;opacity:0">
+ <div id="fglow" style="position:absolute;inset:-120px;border-radius:50%;background:radial-gradient(circle,rgba(170,130,255,.6),rgba(255,140,60,.2) 50%,transparent 70%)"></div>
+ <div class="g" style="inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:120px;padding-left:18px">▶</div>
+</div>
+<script>
+const $=id=>document.getElementById(id), cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, sm=u=>u*u*(3-2*u);
+const P=(t,a,d)=>cl((t-a)/d);
+// real seconds
+const ICONS=['💡','🎬','✂️','🚀'], CARDS=['c1','c3','c4','c6']; const X0=510, DX=300, S0=0.3, SD=0.85, END=S0+4*SD;
+ICONS.forEach((ic,i)=>{const d=document.createElement('div');d.className='g node';d.id='n'+i;d.style.left=(X0+i*DX)+'px';
+ d.innerHTML=`<div class="nglow" id="ng${i}"></div><div class="nic">${ic}</div>`;$('stepper').appendChild(d)});
+$('hearts').innerHTML=Array.from({length:6},(_,i)=>`<div class="fh" style="position:absolute;right:${20+((i*37)%50)}px;bottom:150px;font-size:34px;opacity:0">❤️</div>`).join('');
+function card(el,t,a,b){ // smooth fade/slide in at a, out ending at b
+ const pi=eio(P(t,a,0.38)), po=eio(P(t,b-0.3,0.3));
+ if(t<a||t>b){el.style.opacity=0;return}
+ el.style.opacity=pi*(1-po);
+ el.style.transform=`translateX(${70*(1-pi)-70*po}px) scale(${0.95+0.05*pi-0.03*po})`;
+ el.style.filter=(pi<1||po>0)?`blur(${6*(1-pi)+6*po}px)`:'none';
+}
+function setTime(t){
+ ICONS.forEach((_,i)=>{const n=$('n'+i), ap=eio(P(t,0.02+i*0.06,0.35)), st=S0+i*SD;
+  const on=eio(P(t,st,0.3)), act=eio(P(t,st,0.3))*(i<3?1-eio(P(t,st+SD,0.3)):1-eio(P(t,END,0.4)));
+  n.style.opacity=ap; n.style.transform=`scale(${(0.85+0.15*ap)*(1+0.18*act)})`;
+  $('ng'+i).style.opacity=on; n.style.boxShadow=`0 0 ${10+34*act}px rgba(160,130,255,${0.25*on+0.6*act})`;});
+ $('fill').style.width=(900*eio(cl((t-S0)/(3*SD+0.3))))+'px';
+ const sf=eio(P(t,END,0.5)); $('stepper').style.transform=`translateY(${sf*30}px)`; $('stepper').style.opacity=1-0.55*sf;
+ CARDS.forEach((c,i)=>card($(c),t,S0+i*SD-0.05,S0+(i+1)*SD+0.22));
+ // idea
+ let a=S0; const bg=eio(P(t,a+0.05,0.45));
+ $('bulb').style.transform=`translate(-50%,-50%) scale(${0.7+0.3*bg}) rotate(${Math.sin(t*4)*4}deg)`;
+ $('bulbglow').style.opacity=bg*(0.75+0.25*Math.sin(t*6));
+ [92,78,85,55].forEach((w,i)=>$('i'+i).style.width=(w*eio(P(t,a+0.15+i*0.1,0.3)))+'%');
+ [1,2,3].forEach(k=>{const p=eio(P(t,a+0.4+k*0.06,0.25));$('sp'+k).style.opacity=p;$('sp'+k).style.transform=`scale(${0.7+0.3*p})`});
+ // shoot
+ a=S0+SD; $('recbar').style.width=(cl((t-a-0.1)/0.9)*100)+'%'; $('rec').style.opacity=0.55+0.45*Math.cos((t-a)*9);
+ const fc=eio(P(t,a+0.05,0.45)); $('focus').style.transform=`scale(${1.35-0.35*fc})`;$('focus').style.opacity=fc;
+ const sh=eio(P(t,a+0.2,0.3)); $('shut').style.borderRadius=(46-30*sh)+'px'; $('shut').style.transform=`scale(${1-0.45*sh})`;
+ // edit
+ a=S0+2*SD; [[0,0.05,100],[1,0.15,62],[2,0.25,50],[3,0.1,100]].forEach(([k,d,w])=>$('m'+k).style.width=(w*eio(P(t,a+d,0.45)))+'%');
+ $('ph').style.left=(88+(1000-108-88)*eio(cl((t-a)/0.95)))+'px';
+ // done
+ a=S0+3*SD; const ex=eio(cl((t-a-0.05)/0.55)); $('ring').style.strokeDashoffset=276.5*(1-ex);
+ const ok=eio(P(t,a+0.55,0.3)); $('okc').style.opacity=ok; $('okc').style.transform=`scale(${0.75+0.25*ok})`; $('upl').style.opacity=1-ok;
+ $('upl').style.transform=`translate(-50%,${-50-12*Math.sin((t-a)*6)}%)`;
+ $('pp').style.width=(eio(cl((t-a-0.2)/0.9))*100)+'%'; const pl=eio(P(t,a+0.2,0.3)); $('play').style.transform=`scale(${1-0.2*pl})`;$('play').style.opacity=1-0.6*pl;
+ const hv=P(t,a+0.4,0.2); $('hrt').style.opacity=1; $('hrt').textContent=hv>0.5?'❤️':'🤍'; $('hrt').style.transform=`scale(${1+0.3*Math.sin(Math.PI*hv)})`;
+ document.querySelectorAll('.fh').forEach((h,i)=>{const p=cl((t-a-0.4-i*0.07)/0.7);h.style.opacity=p>0&&p<1?Math.sin(Math.PI*p):0;h.style.transform=`translate(${Math.sin(p*5+i)*12}px,${-p*240}px) scale(${0.7+p*0.5})`});
+ // final
+ const fp=eio(P(t,END+0.05,0.45)), f=$('final');
+ f.style.opacity=fp; f.style.transform=`scale(${0.85+0.15*fp+0.02*Math.sin((t-END)*5)*fp})`; f.style.filter=fp<1?`blur(${6*(1-fp)}px)`:'none';
+ $('fglow').style.opacity=0.8+0.2*Math.sin(t*5);
+}
+window.setTime=setTime;
+</script></body></html>

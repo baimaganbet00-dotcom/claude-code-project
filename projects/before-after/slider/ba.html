@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1072px;height:1920px;overflow:hidden;background:#000;font-family:"Inter",sans-serif}
+.layer{position:absolute;inset:0}
+.layer img{position:absolute;inset:0;width:1072px;height:1920px}
+.lbl{position:absolute;top:1330px;height:84px;padding:0 34px;border-radius:42px;display:flex;align-items:center;gap:12px;
+ font-family:"Inter Display","Inter";font-weight:900;font-style:italic;font-size:44px;letter-spacing:1.5px;color:#fff;
+ backdrop-filter:blur(22px) saturate(160%);background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06))}
+#lb{left:90px;border:2.5px solid #5b95ff;box-shadow:0 0 24px rgba(91,149,255,.85),inset 0 0 14px rgba(91,149,255,.35)}
+#la{right:90px;border:2.5px solid #ffa53a;box-shadow:0 0 24px rgba(255,165,58,.85),inset 0 0 14px rgba(255,165,58,.35)}
+#line{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:#fff;
+ box-shadow:0 0 12px #fff,0 0 30px rgba(255,165,58,.9),0 0 60px rgba(91,149,255,.7)}
+#knob{position:absolute;top:1170px;width:96px;height:96px;margin-left:-48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ font-size:40px;font-weight:800;color:#fff;letter-spacing:6px;backdrop-filter:blur(20px);background:rgba(255,255,255,.22);
+ border:2.5px solid #fff;box-shadow:0 0 24px rgba(255,255,255,.8),0 10px 30px rgba(0,0,0,.4)}
+</style></head><body>
+<div class="layer" id="A"><img id="ia" style="filter:contrast(1.12) saturate(1.28) brightness(1.03)"><div class="lbl" id="la">AFTER ✨</div></div>
+<div class="layer" id="Bf"><img id="ib"><div class="lbl" id="lb">BEFORE</div></div>
+<div id="line"></div><div id="knob">‹›</div>
+<script>
+const $=i=>document.getElementById(i), cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), sm=u=>u*u*(3-2*u);
+function X(t){ // divider x: left of it = BEFORE
+ if(t<2.5) return 1072;
+ if(t<3.3) return 1072*(1-sm((t-2.5)/0.8));
+ if(t<9.0) return 0;
+ if(t<10.0) return 536*sm(t-9.0);
+ if(t<33.5){const v=536+380*Math.sin(2*Math.PI*(t-10)/7); return t>32.5? v*(1-sm(t-32.5)) : v;}
+ return 0;
+}
+window.setFrame=(a,b,t)=>Promise.all([[ 'ia',a],['ib',b]].map(([id,src])=>new Promise(r=>{const i=$(id);i.onload=r;i.src=src}))).then(()=>{
+ const x=X(t); $('Bf').style.clipPath=`inset(0 ${1072-x}px 0 0)`;
+ const vis=x>2&&x<1070; $('line').style.left=x+'px'; $('knob').style.left=x+'px';
+ $('line').style.opacity=$('knob').style.opacity=vis?1:0;
+});
+</script></body></html>
